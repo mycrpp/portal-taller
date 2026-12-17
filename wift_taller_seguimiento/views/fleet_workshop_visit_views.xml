@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fleet_workshop_visit_view_form" model="ir.ui.view">
+        <field name="name">fleet.workshop.visit.form</field>
+        <field name="model">fleet.workshop.visit</field>
+        <field name="arch" type="xml">
+            <form string="Ingreso a taller">
+                <header>
+                    <button name="action_diagnosis" string="Diagnóstico" type="object" invisible="state not in ('scheduled', 'received')" class="btn-primary"/>
+                    <button name="action_waiting_approval" string="Esperar aprobación" type="object" invisible="state != 'diagnosis'"/>
+                    <button name="action_waiting_parts" string="Esperar repuestos" type="object" invisible="state not in ('diagnosis', 'waiting_approval', 'in_repair')"/>
+                    <button name="action_in_repair" string="Iniciar reparación" type="object" invisible="state not in ('diagnosis', 'waiting_approval', 'waiting_parts')" class="btn-primary"/>
+                    <button name="action_quality_check" string="Control de calidad" type="object" invisible="state != 'in_repair'" class="btn-primary"/>
+                    <button name="action_ready" string="Listo para retiro" type="object" invisible="state not in ('in_repair', 'quality_check')" class="btn-primary"/>
+                    <button name="action_delivered" string="Entregado" type="object" invisible="state != 'ready'" class="btn-primary"/>
+                    <button name="action_received" string="Marcar recibido" type="object" invisible="state not in ('scheduled', 'cancelled')"/>
+                    <button name="action_cancel" string="Cancelar" type="object" invisible="state in ('delivered', 'cancelled')"/>
+                    <button name="action_preview_visit" string="Vista del cliente" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="received,diagnosis,in_repair,quality_check,ready,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Vehículo">
+                            <field name="company_id" invisible="1"/>
+                            <field name="vehicle_id"/>
+                            <field name="license_plate"/>
+                            <field name="partner_id"/>
+                            <field name="odometer"/>
+                        </group>
+                        <group string="Taller">
+                            <field name="workshop_id" context="{'default_is_workshop': True, 'default_is_company': True}"/>
+                            <field name="workshop_address"/>
+                            <field name="workshop_phone" widget="phone"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Fechas">
+                            <field name="date_in"/>
+                            <field name="date_estimated"/>
+                            <field name="date_out" invisible="state != 'delivered'"/>
+                        </group>
+                        <group string="Avance">
+                            <field name="progress" widget="progressbar"/>
+                            <field name="last_update_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Actualizaciones" name="updates">
+                            <field name="update_ids" context="{'default_state': state}">
+                                <list editable="top">
+                                    <field name="date"/>
+                                    <field name="title"/>
+                                    <field name="description"/>
+                                    <field name="state" optional="show"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                    <field name="visible_on_portal" widget="boolean_toggle"/>
+                                    <field name="is_state_change" optional="hide"/>
+                                    <field name="author_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Motivo del ingreso" name="reason">
+                            <field name="reason" placeholder="Ej: ruido en frenos delanteros, mantención de 30.000 km..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="fleet_workshop_visit_view_list" model="ir.ui.view">
+        <field name="name">fleet.workshop.visit.list</field>
+        <field name="model">fleet.workshop.visit</field>
+        <field name="arch" type="xml">
+            <list string="Ingresos a taller">
+                <field name="name"/>
+                <field name="license_plate"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+                <field name="workshop_id"/>
+                <field name="date_in"/>
+                <field name="date_estimated"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('received', 'diagnosis', 'in_repair', 'quality_check')"
+                       decoration-warning="state in ('waiting_approval', 'waiting_parts')"
+                       decoration-success="state in ('ready', 'delivered')"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="progress" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fleet_workshop_visit_view_kanban" model="ir.ui.view">
+        <field name="name">fleet.workshop.visit.kanban</field>
+        <field name="model">fleet.workshop.visit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="license_plate" class="fw-bold fs-5"/>
+                        <field name="vehicle_id"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <field name="workshop_id"/>
+                        <field name="progress" widget="progressbar"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="fleet_workshop_visit_view_search" model="ir.ui.view">
+        <field name="name">fleet.workshop.visit.search</field>
+        <field name="model">fleet.workshop.visit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="license_plate"/>
+                <field name="vehicle_id"/>
+                <field name="partner_id"/>
+                <field name="workshop_id"/>
+                <filter name="open" string="En taller" domain="[('state', 'not in', ('delivered', 'cancelled'))]"/>
+                <filter name="delivered" string="Entregados" domain="[('state', '=', 'delivered')]"/>
+                <group>
+                    <filter name="group_workshop" string="Taller" context="{'group_by': 'workshop_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fleet_workshop_visit" model="ir.actions.act_window">
+        <field name="name">Ingresos a taller</field>
+        <field name="res_model">fleet.workshop.visit</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra el ingreso de un vehículo al taller</p>
+            <p>El cliente verá en el portal dónde está su auto, el estado de la reparación y cada actualización.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_workshop_root" name="Taller" parent="fleet.menu_root" sequence="5" groups="fleet.fleet_group_user"/>
+    <menuitem id="menu_fleet_workshop_visit" name="Ingresos a taller" parent="menu_workshop_root" action="action_fleet_workshop_visit" sequence="1"/>
+    <menuitem id="menu_workshop_partners" name="Talleres" parent="menu_workshop_root" action="action_workshop_partners" sequence="2"/>
+</odoo>

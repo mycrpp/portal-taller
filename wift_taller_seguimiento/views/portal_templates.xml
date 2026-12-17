@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Breadcrumbs -->
+    <template id="portal_breadcrumbs_workshop" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'workshop_visit'" t-attf-class="breadcrumb-item #{'active' if not visit else ''}">
+                <a t-if="visit" href="/my/taller">Mis autos en taller</a>
+                <t t-else="">Mis autos en taller</t>
+            </li>
+            <li t-if="page_name == 'workshop_visit' and visit" class="breadcrumb-item active">
+                <t t-out="visit.license_plate or visit.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Tarjeta en /my -->
+    <template id="portal_my_home_workshop" name="Autos en taller" inherit_id="portal.portal_my_home" customize_show="True" priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/wift_taller_seguimiento/static/description/icon.svg'"/>
+                <t t-set="title">Mis autos en taller</t>
+                <t t-set="url" t-value="'/my/taller'"/>
+                <t t-set="text">Revisa dónde está tu vehículo y cómo avanza la reparación</t>
+                <t t-set="placeholder_count" t-value="'workshop_visit_count'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+
+    <!-- Menú de secciones del portal Wift -->
+    <template id="wift_portal_nav" name="Menú portal Wift">
+        <nav t-if="wift_sections" class="o_wift_tabs d-flex flex-wrap gap-2 mb-4">
+            <t t-foreach="wift_sections" t-as="section">
+                <a t-att-href="section['url']"
+                   t-attf-class="o_wift_tab #{'o_wift_tab_active' if section['key'] == wift_active_section else ''}">
+                    <span t-out="section['icon']"/>
+                    <span t-out="section['label']"/>
+                    <span t-if="section['key'] == 'taller' and wift_taller_count" class="o_wift_tab_count" t-out="wift_taller_count"/>
+                </a>
+            </t>
+        </nav>
+    </template>
+
+    <template id="wift_car_illustration" name="Ilustración auto Wift">
+        <svg width="210" height="130" viewBox="0 0 210 130">
+ <ellipse cx="105" cy="118" rx="88" ry="7" fill="#4F7181" opacity=".12"/>
+ <g transform="translate(160 22)"><path d="M0 -9l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#F4C26B"/></g>
+ <g transform="translate(30 30) scale(.7)"><path d="M0 -9l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#9CC3DE"/></g>
+ <path d="M28 86c0-14 6-22 20-25l16-3 14-18c5-6 11-9 20-9h26c10 0 17 3 23 10l15 17 16 4c12 3 18 10 18 22v6c0 7-5 12-12 12H40c-7 0-12-5-12-12z" fill="#759EBD"/>
+ <path d="M70 58l12-16c4-5 8-7 15-7h11v23z" fill="#EAF3F9"/>
+ <path d="M116 35h8c8 0 13 2 18 8l12 15h-38z" fill="#EAF3F9"/>
+ <path d="M28 88h162" stroke="#4F7181" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+ <rect x="98" y="64" width="12" height="4" rx="2" fill="#4F7181" opacity=".5"/>
+ <circle cx="183" cy="74" r="6" fill="#FFE29A"/><circle cx="183" cy="74" r="3" fill="#fff"/>
+ <rect x="30" y="72" width="8" height="5" rx="2.5" fill="#F29C9C"/>
+ <circle cx="166" cy="83" r="4" fill="#F7B6B6" opacity=".8"/>
+ <path d="M172 92q6 5 12 0" stroke="#4F7181" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <g><circle cx="66" cy="102" r="17" fill="#36474F"/><circle cx="66" cy="102" r="8" fill="#DCE7EE"/><circle cx="66" cy="102" r="3" fill="#36474F"/></g>
+ <g><circle cx="152" cy="102" r="17" fill="#36474F"/><circle cx="152" cy="102" r="8" fill="#DCE7EE"/><circle cx="152" cy="102" r="3" fill="#36474F"/></g>
+ <path d="M80 44c3-4 6-5 10-5" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</svg>
+    </template>
+
+    <!-- Badge de estado reutilizable -->
+    <template id="workshop_state_badge" name="Estado del ingreso">
+        <t t-set="badge_class" t-value="{
+            'waiting_approval': 'o_wift_pill_wait', 'waiting_parts': 'o_wift_pill_wait',
+            'ready': 'o_wift_pill_ok', 'delivered': 'o_wift_pill_ok', 'cancelled': 'o_wift_pill_muted'}"/>
+        <span t-attf-class="o_wift_pill #{badge_class.get(visit.state, '')}"><i/><span t-field="visit.state"/></span>
+    </template>
+
+    <!-- Listado -->
+    <template id="portal_my_workshop_visits" name="Mis autos en taller">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_wift_portal">
+            <t t-call="wift_taller_seguimiento.wift_portal_nav"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Mis autos en taller</t>
+            </t>
+            <h1 class="o_wift_title mt-3">Tus autos en taller 🚗</h1>
+            <p class="text-muted">Aquí puedes ver dónde está cada auto y cómo avanza su reparación.</p>
+            <div t-if="not visits" class="alert alert-info mt-3">
+                No tienes vehículos en esta categoría. Cuando uno de tus autos ingrese a un taller, lo verás aquí.
+            </div>
+            <div t-else="" class="row g-3 mt-1 o_wift_taller_cards">
+                <div t-foreach="visits" t-as="visit" class="col-12 col-lg-6">
+                    <a t-att-href="visit.get_portal_url()" class="card o_wift_card h-100 text-decoration-none text-reset o_wift_taller_card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <span class="o_wift_plate" t-out="visit.license_plate or '-'"/>
+                                    <div class="text-muted" t-out="visit.vehicle_id.model_id.display_name"/>
+                                </div>
+                                <t t-call="wift_taller_seguimiento.workshop_state_badge"/>
+                            </div>
+                            <div class="mb-2">
+                                <i class="fa fa-map-marker text-primary me-1"/>
+                                <strong t-out="visit.workshop_id.name"/>
+                                <div class="small text-muted ms-3" t-out="visit.workshop_address"/>
+                            </div>
+                            <div class="progress o_wift_bar mb-2" role="progressbar"
+                                 t-att-aria-valuenow="visit.progress" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" t-attf-style="width: #{visit.progress}%"/>
+                            </div>
+                            <div class="d-flex justify-content-between small text-muted">
+                                <span>Ingreso: <span t-field="visit.date_in" t-options="{'widget': 'date'}"/></span>
+                                <span t-if="visit.date_estimated">Entrega estimada: <span t-field="visit.date_estimated" t-options="{'widget': 'date'}"/></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div t-if="pager" class="o_portal_pager d-flex justify-content-center my-3">
+                <t t-call="portal.pager"/>
+            </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Detalle -->
+    <template id="portal_my_workshop_visit" name="Seguimiento de vehículo en taller">
+        <t t-call="portal.portal_layout">
+            <t t-set="o_portal_fullwidth_alert" groups="fleet.fleet_group_user">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url" t-value="'/odoo/action-wift_taller_seguimiento.action_fleet_workshop_visit/%s' % visit.id"/>
+                </t>
+            </t>
+            <div class="o_wift_portal">
+            <t t-call="wift_taller_seguimiento.wift_portal_nav"/>
+            <h1 class="o_wift_title">¡Hola <t t-out="request.env.user.partner_id.name.split(' ')[0] if not request.env.user._is_public() else ''"/>! Así va tu auto 🚗</h1>
+            <p class="text-muted">Lo estamos cuidando. Te avisaremos por correo cada vez que haya una novedad.</p>
+            <div class="row mt-3 o_wift_taller_detail">
+                <!-- Estado de la reparación -->
+                <div class="col-12">
+                    <div class="card o_wift_card mb-4">
+                        <div class="card-body">
+                            <div class="o_wift_hero d-flex flex-wrap align-items-center gap-4 mb-4">
+                                <t t-call="wift_taller_seguimiento.wift_car_illustration"/>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex flex-wrap align-items-center gap-3">
+                                        <span class="o_wift_plate o_wift_plate_lg" t-out="visit.license_plate or visit.vehicle_id.display_name"/>
+                                        <t t-call="wift_taller_seguimiento.workshop_state_badge"/>
+                                    </div>
+                                    <div class="fs-5 fw-semibold mt-2" t-out="visit.vehicle_id.model_id.display_name"/>
+                                    <div class="text-muted small" t-out="visit.name"/>
+                                    <div t-if="visit.progress &gt;= 50 and visit.state not in ('ready', 'delivered', 'cancelled')" class="o_wift_note mt-2">
+                                        <b>🔧</b> Ya va más de la mitad. ¡Falta poquito!
+                                    </div>
+                                    <div t-if="visit.state == 'ready'" class="o_wift_note mt-2"><b>🎉</b> ¡Tu auto está listo para retiro!</div>
+                                </div>
+                            </div>
+                            <div t-if="visit.state == 'waiting_approval'" class="alert alert-warning mb-3">
+                                <i class="fa fa-exclamation-circle me-1"/> El taller está esperando la aprobación del presupuesto para continuar.
+                            </div>
+                            <div t-if="visit.state == 'waiting_parts'" class="alert alert-warning mb-3">
+                                <i class="fa fa-clock-o me-1"/> La reparación está detenida a la espera de repuestos.
+                            </div>
+                            <div t-if="visit.state == 'cancelled'" class="alert alert-secondary mb-3">
+                                Este ingreso a taller fue cancelado.
+                            </div>
+                            <ol t-if="visit.state != 'cancelled'" class="o_wift_steps list-unstyled d-flex flex-wrap mb-3">
+                                <li t-foreach="steps" t-as="step" t-attf-class="o_wift_step o_wift_step_#{step[2]} flex-fill text-center">
+                                    <span class="o_wift_step_dot">
+                                        <i t-if="step[2] == 'done'" class="fa fa-check"/>
+                                        <t t-else="" t-out="step_index + 1"/>
+                                    </span>
+                                    <div class="small mt-1" t-out="step[1]"/>
+                                </li>
+                            </ol>
+                            <div class="progress o_wift_bar mb-4" role="progressbar" t-att-aria-valuenow="visit.progress" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" t-attf-style="width: #{visit.progress}%"/>
+                            </div>
+                            <div class="row small o_wift_meta">
+                                <div class="col-6 col-md-3" t-if="visit.last_update_date">
+                                    <div class="text-muted">Última actualización</div>
+                                    <span t-field="visit.last_update_date" t-options="{'widget': 'relative'}"/>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="text-muted">Ingreso</div>
+                                    <span t-field="visit.date_in"/>
+                                </div>
+                                <div class="col-6 col-md-3" t-if="visit.date_estimated">
+                                    <div class="text-muted">Entrega estimada</div>
+                                    <span t-field="visit.date_estimated"/>
+                                </div>
+                                <div class="col-6 col-md-3" t-if="visit.date_out">
+                                    <div class="text-muted">Entregado</div>
+                                    <span t-field="visit.date_out"/>
+                                </div>
+                                <div class="col-6 col-md-3" t-if="visit.odometer">
+                                    <div class="text-muted">Kilometraje al ingreso</div>
+                                    <span t-out="'{:,.0f}'.format(visit.odometer).replace(',', '.')"/> km
+                                </div>
+                            </div>
+                            <div t-if="visit.reason" class="mt-3">
+                                <div class="text-muted small">Motivo del ingreso</div>
+                                <div t-field="visit.reason"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dónde está el auto -->
+                <div class="col-12 col-lg-5">
+                    <div class="card o_wift_card mb-4">
+                        <iframe t-if="visit.workshop_maps_embed_url" t-att-src="visit.workshop_maps_embed_url"
+                                class="o_wift_map border-0 w-100" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="Mapa del taller"/>
+                        <div class="card-body">
+                            <h5 class="o_wift_h"><span class="o_wift_ic">📍</span> Dónde está tu auto</h5>
+                            <div class="fw-bold" t-out="visit.workshop_id.name"/>
+                            <div t-out="visit.workshop_address"/>
+                            <div t-if="visit.workshop_phone" class="mt-1">
+                                <i class="fa fa-phone me-1"/>
+                                <a t-attf-href="tel:#{visit.workshop_phone}" t-out="visit.workshop_phone"/>
+                            </div>
+                            <div t-if="visit.workshop_id.workshop_opening_hours" class="mt-1">
+                                <i class="fa fa-clock-o me-1"/> <t t-out="visit.workshop_id.workshop_opening_hours"/>
+                            </div>
+                            <a t-if="visit.workshop_maps_url" t-att-href="visit.workshop_maps_url" target="_blank" rel="noopener" class="btn o_wift_btn_soft mt-3">
+                                <i class="fa fa-location-arrow me-1"/> Cómo llegar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actualizaciones -->
+                <div class="col-12 col-lg-7">
+                    <div class="card o_wift_card mb-4">
+                        <div class="card-body">
+                            <h5 class="o_wift_h"><span class="o_wift_ic">💬</span> Novedades del taller</h5>
+                            <p t-if="not updates" class="text-muted mb-0">Aún no hay actualizaciones.</p>
+                            <ul t-else="" class="o_wift_timeline list-unstyled mb-0">
+                                <li t-foreach="updates" t-as="update" t-attf-class="o_wift_timeline_item #{'o_wift_timeline_state' if update.is_state_change else ''}">
+                                    <div class="small text-muted"><span t-field="update.date"/></div>
+                                    <div class="fw-bold" t-out="update.title"/>
+                                    <div t-if="update.description" class="o_wift_update_text" t-out="update.description"/>
+                                    <div t-if="update.attachment_ids" class="d-flex flex-wrap gap-2 mt-2">
+                                        <t t-foreach="update.attachment_ids" t-as="att">
+                                            <t t-set="att_url" t-value="'/web/content/%s?access_token=%s' % (att.id, att.access_token)"/>
+                                            <a t-att-href="att_url" target="_blank" class="o_wift_attachment">
+                                                <img t-if="att.mimetype and att.mimetype.startswith('image/')" t-att-src="'/web/image/%s/128x128?access_token=%s' % (att.id, att.access_token)" t-att-alt="att.name" class="rounded border"/>
+                                                <span t-else="" class="btn btn-sm btn-light border"><i class="fa fa-paperclip me-1"/><t t-out="att.name"/></span>
+                                            </a>
+                                        </t>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mensajes con el taller -->
+                <div class="col-12">
+                    <div id="visit_communication" class="card o_wift_card card-body mb-4">
+                        <h5 class="o_wift_h"><span class="o_wift_ic">🙋</span> ¿Tienes alguna duda?</h5>
+                        <p class="text-muted small">Escríbele al equipo de Wift. Te responderemos aquí y por correo.</p>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="visit"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </t>
+    </template>
+</odoo>

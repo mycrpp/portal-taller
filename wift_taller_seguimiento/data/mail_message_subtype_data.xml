@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mt_workshop_update" model="mail.message.subtype">
+        <field name="name">Actualización del taller</field>
+        <field name="res_model">fleet.workshop.visit</field>
+        <field name="default" eval="True"/>
+        <field name="internal" eval="False"/>
+        <field name="description">Nueva actualización sobre la reparación</field>
+    </record>
+</odoo>

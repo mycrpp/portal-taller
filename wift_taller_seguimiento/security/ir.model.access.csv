@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleet_workshop_visit_user,fleet.workshop.visit.user,model_fleet_workshop_visit,fleet.fleet_group_user,1,1,1,0
+access_fleet_workshop_visit_manager,fleet.workshop.visit.manager,model_fleet_workshop_visit,fleet.fleet_group_manager,1,1,1,1
+access_fleet_workshop_visit_portal,fleet.workshop.visit.portal,model_fleet_workshop_visit,base.group_portal,1,0,0,0
+access_fleet_workshop_visit_update_user,fleet.workshop.visit.update.user,model_fleet_workshop_visit_update,fleet.fleet_group_user,1,1,1,0
+access_fleet_workshop_visit_update_manager,fleet.workshop.visit.update.manager,model_fleet_workshop_visit_update,fleet.fleet_group_manager,1,1,1,1
+access_fleet_workshop_visit_update_portal,fleet.workshop.visit.update.portal,model_fleet_workshop_visit_update,base.group_portal,1,0,0,0

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Multicompañía -->
+    <record id="fleet_workshop_visit_company_rule" model="ir.rule">
+        <field name="name">Ingresos a taller: multicompañía</field>
+        <field name="model_id" ref="model_fleet_workshop_visit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Portal: un cliente sólo ve los ingresos de su empresa (y sus contactos) -->
+    <record id="fleet_workshop_visit_portal_rule" model="ir.rule">
+        <field name="name">Ingresos a taller: clientes del portal</field>
+        <field name="model_id" ref="model_fleet_workshop_visit"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="fleet_workshop_visit_update_portal_rule" model="ir.rule">
+        <field name="name">Actualizaciones de taller: clientes del portal</field>
+        <field name="model_id" ref="model_fleet_workshop_visit_update"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id]), ('visible_on_portal', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

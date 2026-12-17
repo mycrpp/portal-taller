@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4F7181;--p2:#759EBD;--ink:#292B2C;--mut:#6b7378;--bg:#f6f7f8;--line:#e3e7ea;--ok:#3f8f6b;--warn:#c98a1b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.nav{display:flex;align-items:center;height:72px;gap:36px}
+.nav .links{display:flex;gap:28px;margin-left:56px;flex:1}
+.nav .links a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:6px 0}
+.nav .links a.on{color:var(--p);border-bottom:2px solid var(--p)}
+.btn{background:var(--p);color:#fff;border:0;border-radius:3px;padding:11px 26px;font:600 13.5px Inter;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:#fff;color:var(--p);border:1px solid var(--p)}
+.crumb{font-size:13px;color:var(--mut);margin:28px 0 10px}.crumb b{color:var(--ink);font-weight:500}
+h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mut);margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:24px;margin:28px 0 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px}
+.pad{padding:24px 26px}
+.hero{display:flex;gap:28px;align-items:center}
+.plate{display:inline-block;border:2px solid var(--ink);border-radius:5px;padding:3px 12px;font-weight:700;letter-spacing:.14em;font-size:20px;background:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 13px;font-size:12.5px;font-weight:600}
+.pill.rep{background:#e7eef2;color:var(--p)}.pill.wait{background:#fbf0dc;color:#9a6610}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.meta{display:flex;gap:40px;margin-top:18px}.meta div small{display:block;color:var(--mut);font-size:12px;margin-bottom:3px}.meta div{font-weight:600;font-size:14.5px}
+.steps{display:flex;margin:26px 4px 6px}
+.st{flex:1;text-align:center;position:relative;font-size:12.5px;color:var(--mut)}
+.st:not(:last-child):after{content:"";position:absolute;top:15px;left:calc(50% + 19px);right:calc(-50% + 19px);height:3px;background:var(--line);border-radius:2px}
+.st.done:after{background:var(--p2)}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 9px;font-weight:600}
+.st.done .dot{background:var(--p2);border-color:var(--p2);color:#fff}
+.st.cur .dot{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 0 0 6px rgba(79,113,129,.15)}
+.st.cur{color:var(--ink);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:18px}.bar span{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--p2),var(--p))}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;margin-top:24px}
+h3{font-size:16.5px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.map{height:200px;border-radius:6px 6px 0 0;overflow:hidden;display:block}
+.addr b{display:block;font-size:15.5px;margin-bottom:4px}.addr p{color:var(--mut);line-height:1.5;font-size:14px}
+.row{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:14px}.row svg{flex:none}
+.tl{list-style:none;border-left:2px solid var(--line);margin-left:7px}
+.tl li{position:relative;padding:0 0 20px 22px}
+.tl li:before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--p2)}
+.tl li.s:before{border-color:var(--p)}
+.tl small{color:var(--mut);font-size:12px}.tl b{display:block;margin:3px 0 4px;font-weight:600}.tl p{color:#454b4f;line-height:1.5;font-size:14px}
+.ph{display:flex;gap:10px;margin-top:10px}.ph div{width:86px;height:64px;border-radius:5px;background:linear-gradient(135deg,#d9e2e7,#b9c8d0);display:flex;align-items:center;justify-content:center}
+.side h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600;margin-bottom:14px}
+.car{display:block;padding:16px;border:1px solid var(--line);border-radius:6px;margin-bottom:12px;text-decoration:none;color:inherit}
+.car.on{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.car .t{display:flex;justify-content:space-between;align-items:center}
+.car .plate{font-size:14px;padding:1px 8px;border-width:1.5px}
+.car small{display:block;color:var(--mut);margin-top:8px;font-size:12.5px}
+.mini{height:4px;background:var(--line);border-radius:3px;margin-top:10px}.mini span{display:block;height:100%;border-radius:3px;background:var(--p)}
+.help{background:var(--p);color:#fff;border-radius:6px;padding:20px}.help p{opacity:.85;font-size:13.5px;line-height:1.5;margin:6px 0 14px}.help a{color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.msg{display:flex;gap:12px;margin-top:16px}.msg input{flex:1;border:1px solid var(--line);border-radius:3px;padding:11px 14px;font:14px Inter;background:var(--bg)}
+footer{background:#fff;border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px}
+
+body{background:#F4F7FA}
+.card{border:0;border-radius:22px;box-shadow:0 6px 24px rgba(79,113,129,.08)}
+.btn{border-radius:999px;padding:12px 26px}
+.btn.ghost{border-width:1.5px;background:#EEF4F8;border-color:transparent}
+.plate{border-radius:10px;background:#FFFDF5;border-color:#36474F}
+.pill{padding:7px 14px}
+.pill.rep{background:#E3EEF6;color:#3E6576}.pill.wait{background:#FFF1D6}
+.hero{background:linear-gradient(135deg,#EAF3F9,#F7FAFC);border-radius:18px;padding:12px 24px 12px 12px}
+.st.done .dot{background:#9CC3DE;border-color:#9CC3DE}
+.st.done:after{background:#9CC3DE}
+.dot{width:36px;height:36px;border-width:2.5px}
+.st:not(:last-child):after{top:17px;height:4px;left:calc(50% + 21px);right:calc(-50% + 21px)}
+.bar{height:10px;border-radius:99px}.bar span{border-radius:99px;background:linear-gradient(90deg,#9CC3DE,#4F7181)}
+.map{border-radius:22px 22px 0 0}
+.tl{border-left:2px dashed #D3E0E8}
+.tl li:before{border-width:3px;background:#fff;width:16px;height:16px;left:-9px}
+.tl li.s:before{background:#9CC3DE;border-color:#fff;box-shadow:0 0 0 2px #9CC3DE}
+.ph div{border-radius:14px;background:linear-gradient(135deg,#EAF3F9,#D3E3EE)}
+.car{border-radius:16px;border:0;background:#F4F8FB}
+.car.on{box-shadow:0 0 0 2px #9CC3DE;background:#fff}
+.car .plate{border-radius:7px}
+.mini{height:6px;border-radius:99px}
+.help{border-radius:22px;background:linear-gradient(135deg,#4F7181,#6A92AA)}
+.msg input{border-radius:999px;padding:12px 20px;background:#F4F8FB;border-color:transparent}
+.ic{width:34px;height:34px;border-radius:12px;background:#EAF3F9;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+.note{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;color:#3E6576;margin-top:12px;box-shadow:0 2px 10px rgba(79,113,129,.08)}
+.note b{background:#FFE29A;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+
+header{padding-bottom:14px}
+.nav{height:68px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{color:#3d4549;text-decoration:none;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;background:#F4F8FB}
+.tabs a.on{background:#4F7181;color:#fff;box-shadow:0 4px 12px rgba(79,113,129,.3)}
+.tabs .cnt{background:#FFE29A;color:#5b4a14;border-radius:999px;font-size:11.5px;font-weight:700;padding:1px 7px}
+
+header{padding-bottom:14px}.nav{height:68px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{color:#3d4549;text-decoration:none;font-size:14px;font-weight:500;padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;background:#F4F8FB}
+.tabs a.on{background:#4F7181;color:#fff;box-shadow:0 4px 12px rgba(79,113,129,.3)}
+.tabs .cnt{background:#FFE29A;color:#5b4a14;border-radius:999px;font-size:11.5px;font-weight:700;padding:1px 7px}
+.page{margin:28px 0 48px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{padding:20px 22px}.kpi small{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:8px}.kpi b{display:block;font-size:28px;margin-top:8px;font-weight:700}.kpi span{font-size:12.5px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:22px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}.t th{text-align:left;color:var(--mut);font-weight:500;font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line)}.t td{padding:14px 12px;border-bottom:1px solid #f0f3f5}.t tr:last-child td{border-bottom:0}
+.pill.ok{background:#DFF3E7;color:#2f7a55}.pill.bad{background:#FDE3E3;color:#b14646}.pill.mut{background:#EEF0F2;color:#6b7378}.pill.blue{background:#E3EEF6;color:#3E6576}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:8px 15px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:500;box-shadow:0 2px 8px rgba(79,113,129,.07);display:inline-flex;gap:7px;align-items:center}.chip.on{background:#4F7181;color:#fff}.chip i{font-style:normal;background:rgba(0,0,0,.08);border-radius:99px;padding:0 7px;font-size:12px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 2px 10px rgba(79,113,129,.08);min-width:300px;font-size:14px;color:var(--mut)}
+.search b{color:var(--ink);font-weight:600;letter-spacing:.1em}
+.lbl{font-size:12px;color:var(--mut);margin-bottom:6px;display:block}
+.toolbar{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.stars{color:#F4B740;font-size:26px;letter-spacing:4px}.stars .o{color:#DCE3E8}
+.bars{display:flex;align-items:flex-end;gap:18px;height:190px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.bars .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.bars .stk{width:100%;max-width:46px;display:flex;flex-direction:column;border-radius:10px 10px 4px 4px;overflow:hidden}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.vcar{padding:18px}.vcar .img{background:linear-gradient(135deg,#EAF3F9,#F7FAFC);border-radius:16px;display:flex;justify-content:center;padding:4px 0}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;margin-top:8px}.kv span{color:var(--mut)}
+.ticket{padding:20px 22px;margin-bottom:14px}.ticket.sel{box-shadow:0 0 0 2px #9CC3DE,0 6px 24px rgba(79,113,129,.08)}
+.sum{background:#F4F8FB;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#454b4f;margin-top:10px}
+.sum b{display:block;font-size:12px;color:#3E6576;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.msg input{min-width:0}.search{min-width:240px}
+.alert{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:#FFF6E3;font-size:13.5px;margin-bottom:10px}
+</style></head><body>
+<header><div class="wrap nav"><svg xmlns="http://www.w3.org/2000/svg" width="113" height="28" viewBox="0 0 81 20" fill="none"> <path d="M16.7368 5.80133C18.4145 4.22899 19.9984 2.74329 23.0492 2.74329C23.5805 2.73977 24.1088 2.82367 24.6129 2.99163C23.694 2.0507 22.5973 1.30171 21.3865 0.78815C20.1757 0.274587 18.8749 0.00668503 17.5598 0L0.993203 0C0.729866 0.000381926 0.477423 0.105162 0.291215 0.29137C0.105007 0.477578 0.000227069 0.730021 -0.000154857 0.993358C-0.00302899 2.09937 0.213444 3.19497 0.63674 4.21678C1.06004 5.23859 1.68175 6.16632 2.46591 6.94629C3.24569 7.73071 4.17339 8.3526 5.19524 8.77591C6.21709 9.19922 7.31279 9.41555 8.41885 9.41236C12.8861 9.41236 14.8439 7.57724 16.7368 5.80133Z" fill="#4F7181"/> <path d="M23.0494 3.65723C20.3609 3.65723 18.972 4.95668 17.3635 6.46837C15.4346 8.2775 13.2486 10.3277 8.41899 10.3277C8.16776 10.3277 7.91942 10.3147 7.67108 10.2945C7.72584 11.7789 8.11569 13.2315 8.81142 14.5439C9.50716 15.8562 10.4908 16.9941 11.6886 17.8724C12.8864 18.7507 14.2674 19.3467 15.7281 19.6156C17.1889 19.8846 18.6916 19.8196 20.1237 19.4256C21.5558 19.0315 22.8802 18.3186 23.9977 17.3402C25.1153 16.3618 25.997 15.1432 26.5769 13.7758C27.1568 12.4083 27.4198 10.9274 27.3462 9.44389C27.2727 7.96038 26.8645 6.51274 26.1522 5.20935C25.7951 4.72309 25.3276 4.32874 24.7881 4.05886C24.2486 3.78898 23.6526 3.65131 23.0494 3.65723Z" fill="#759EBD"/> <path d="M42.8126 12.1629C42.4786 13.4277 42.1248 14.6838 41.7514 15.9313C41.402 17.0998 41.0338 18.2746 40.6468 19.4557C40.6235 19.5269 40.5782 19.589 40.5176 19.633C40.4569 19.6771 40.3839 19.7009 40.309 19.7011H37.905C37.8351 19.7011 37.7669 19.6803 37.7088 19.6415C37.6508 19.6027 37.6055 19.5476 37.5787 19.4831C37.3034 18.8305 37.0084 18.071 36.6936 17.2047C36.3442 16.2422 35.9813 15.1896 35.605 14.0471C35.2286 12.9045 34.8436 11.698 34.4499 10.4274C34.1034 9.30312 33.7665 8.16874 33.4392 7.02426C33.4239 6.97096 33.4212 6.9148 33.4315 6.86029C33.4418 6.80578 33.4647 6.75443 33.4983 6.71036C33.532 6.66628 33.5756 6.63072 33.6255 6.6065C33.6754 6.58228 33.7303 6.57009 33.7857 6.5709H36.9506C37.0313 6.5709 37.1095 6.59835 37.1725 6.64873C37.2355 6.69911 37.2794 6.76943 37.2971 6.84812L37.674 8.53018C37.8328 9.23766 38.0003 9.96584 38.1764 10.7147C38.3526 11.4636 38.5369 12.2163 38.7294 12.9729C38.9219 13.7314 39.1188 14.4595 39.3199 15.1574C39.5356 14.4249 39.7473 13.676 39.9552 12.9108C40.1631 12.1455 40.3629 11.3928 40.5544 10.6526C40.7469 9.91241 40.9303 9.19675 41.1045 8.50564C41.2518 7.91944 41.3851 7.36645 41.5045 6.84667C41.5222 6.76837 41.566 6.69842 41.6287 6.6483C41.6914 6.59819 41.7693 6.57089 41.8495 6.5709H43.9778C44.0586 6.56996 44.1373 6.59686 44.2006 6.64707C44.264 6.69728 44.3082 6.76776 44.3257 6.84667C44.4441 7.36645 44.5736 7.91944 44.7141 8.50564C44.8797 9.19579 45.0544 9.91145 45.2382 10.6526C45.4221 11.3938 45.6146 12.1465 45.8158 12.9108C46.015 13.6808 46.2229 14.4297 46.4395 15.1574C46.6407 14.4586 46.8414 13.7304 47.0416 12.9729C47.2418 12.2153 47.4304 11.4626 47.6076 10.7147C47.7818 9.96584 47.9488 9.23766 48.1086 8.53018C48.2443 7.93147 48.3704 7.37078 48.4868 6.84812C48.5043 6.76955 48.5479 6.69926 48.6107 6.64887C48.6734 6.59847 48.7515 6.57096 48.8319 6.5709H51.9463C52.0014 6.57077 52.0558 6.58346 52.1051 6.60797C52.1545 6.63247 52.1974 6.66813 52.2306 6.71211C52.2638 6.75609 52.2863 6.80718 52.2964 6.86136C52.3064 6.91554 52.3037 6.97131 52.2885 7.02426C51.9622 8.16778 51.6253 9.30215 51.2778 10.4274C50.886 11.7008 50.501 12.9074 50.1227 14.0471C49.7444 15.1867 49.3772 16.2393 49.0211 17.2047C48.6986 18.071 48.3997 18.8305 48.1244 19.4831C48.0978 19.5477 48.0526 19.6029 47.9945 19.6418C47.9364 19.6806 47.868 19.7013 47.7981 19.7011H45.3913C45.3163 19.7009 45.2433 19.6771 45.1827 19.633C45.122 19.589 45.0768 19.5269 45.0534 19.4557C44.6684 18.2746 44.2877 17.0998 43.9113 15.9313C43.5138 14.6838 43.1475 13.4277 42.8126 12.1629Z" fill="#292B2C"/> <path d="M58.4507 2.77651C58.4507 3.45992 58.2303 3.99655 57.7895 4.38638C57.3576 4.76422 56.8032 4.97248 56.2294 4.97248C55.6556 4.97248 55.1012 4.76422 54.6693 4.38638C54.2275 3.99655 54.0071 3.45992 54.0081 2.77651C54.009 2.09309 54.2295 1.55647 54.6693 1.16663C55.1012 0.788793 55.6556 0.580536 56.2294 0.580536C56.8032 0.580536 57.3576 0.788793 57.7895 1.16663C58.2303 1.55839 58.4507 2.09502 58.4507 2.77651ZM57.7534 19.7011H54.7372C54.643 19.7011 54.5527 19.6637 54.486 19.5971C54.4194 19.5305 54.382 19.4402 54.382 19.346V6.93042C54.382 6.83622 54.4194 6.74588 54.486 6.67927C54.5527 6.61266 54.643 6.57524 54.7372 6.57524H57.7534C57.8463 6.57713 57.9348 6.61538 57.9999 6.68178C58.0649 6.74819 58.1014 6.83746 58.1013 6.93042V19.3474C58.101 19.4401 58.0644 19.529 57.9994 19.5951C57.9343 19.6612 57.8461 19.6993 57.7534 19.7011Z" fill="#292B2C"/> <path d="M67.2827 0.33063C67.9295 0.324729 68.5746 0.39598 69.2045 0.542874C69.6203 0.643943 69.9697 0.742123 70.2498 0.840304C70.3332 0.869085 70.4028 0.927984 70.445 1.00545C70.4872 1.08291 70.499 1.17335 70.4779 1.25902L69.9249 3.52872C69.9134 3.57679 69.8919 3.62189 69.8618 3.66113C69.8318 3.70037 69.7938 3.73288 69.7504 3.75655C69.707 3.78022 69.6591 3.79453 69.6099 3.79856C69.5606 3.80259 69.511 3.79625 69.4644 3.77995C69.2288 3.69814 68.9875 3.63396 68.7424 3.58792C68.3849 3.51619 68.0213 3.47848 67.6567 3.4753C67.2698 3.46434 66.8845 3.52807 66.5218 3.663C66.2414 3.76886 65.9929 3.94483 65.7999 4.17412C65.6202 4.40166 65.4926 4.66582 65.426 4.94801C65.3487 5.26655 65.3109 5.59339 65.3133 5.92116V6.57088H69.551C69.5981 6.57069 69.6448 6.57988 69.6884 6.59791C69.7319 6.61594 69.7714 6.64247 69.8046 6.67593C69.8378 6.70939 69.864 6.74912 69.8817 6.79281C69.8994 6.8365 69.9082 6.88327 69.9076 6.9304V9.31128C69.9086 9.35853 69.9001 9.40549 69.8827 9.44942C69.8653 9.49335 69.8393 9.53336 69.8062 9.56711C69.7731 9.60087 69.7336 9.62768 69.69 9.64598C69.6465 9.66427 69.5997 9.6737 69.5524 9.67369H65.3148V19.3474C65.3148 19.4416 65.2774 19.5319 65.2107 19.5985C65.1441 19.6651 65.0538 19.7026 64.9596 19.7026H61.9506C61.8564 19.7026 61.7661 19.6651 61.6995 19.5985C61.6329 19.5319 61.5955 19.4416 61.5955 19.3474V5.87207C61.5955 4.17412 62.0738 2.82654 63.0306 1.82933C63.9874 0.832122 65.4048 0.332555 67.2827 0.33063Z" fill="#292B2C"/> <path d="M72.3029 3.25295L75.3133 2.76782C75.364 2.75964 75.4159 2.7626 75.4653 2.7765C75.5148 2.79039 75.5606 2.81488 75.5996 2.84827C75.6386 2.88165 75.6699 2.92313 75.6913 2.96983C75.7127 3.01653 75.7236 3.06732 75.7234 3.11867V6.57088H79.8441C79.9378 6.57277 80.0269 6.61163 80.0921 6.67897C80.1573 6.74631 80.1932 6.83668 80.192 6.93039V9.31128C80.193 9.35792 80.1848 9.4043 80.1678 9.44776C80.1508 9.49122 80.1255 9.53091 80.0931 9.56456C80.0608 9.59822 80.0222 9.62518 79.9795 9.6439C79.9367 9.66262 79.8907 9.67274 79.8441 9.67368H75.7234V14.294C75.7234 15.0765 75.861 15.7022 76.1363 16.1709C76.4116 16.6397 76.9646 16.8726 77.7953 16.8698C78.2098 16.8684 78.6233 16.8307 79.0312 16.7571C79.2959 16.7112 79.5576 16.65 79.8152 16.5738C79.863 16.5593 79.9132 16.5552 79.9627 16.5615C80.0122 16.5679 80.0597 16.5846 80.1023 16.6107C80.1448 16.6367 80.1814 16.6715 80.2095 16.7126C80.2377 16.7538 80.2568 16.8005 80.2657 16.8495L80.6642 19.0514C80.6792 19.1337 80.6647 19.2186 80.6232 19.2912C80.5818 19.3639 80.516 19.4195 80.4375 19.4484C80.0387 19.5939 79.6318 19.7164 79.2189 19.8152C78.5551 19.9598 77.8768 20.0267 77.1975 20.0144C76.183 20.0144 75.3427 19.8773 74.6766 19.6029C74.0559 19.3613 73.5065 18.9664 73.0797 18.4551C72.6651 17.9334 72.3787 17.3216 72.2437 16.6691C72.0783 15.9069 71.9984 15.1287 72.0055 14.3488V3.60957C72.004 3.52433 72.0333 3.44139 72.0879 3.37592C72.1425 3.31044 72.2188 3.2668 72.3029 3.25295Z" fill="#292B2C"/> </svg><div style="flex:1"></div><a class="btn" href="#">María González</a></div>
+<div class="wrap"><nav class="tabs"><a href="inicio.html" class="">🏠 Inicio</a><a href="evaluacion.html" class="">⭐ Evaluación</a><a href="flota.html" class="">🚙 Flota</a><a href="taller.html" class="">🔧 En taller <span class="cnt">2</span></a><a href="facturas.html" class="">🧾 Facturas</a><a href="gastos.html" class="">💳 Gastos</a><a href="casos.html" class="on">📨 Casos</a><a href="siniestros.html" class="">🛡️ Siniestros</a><a href="gps.html" class="">📍 Dashboard GPS</a></nav></div></header>
+<div class="wrap"><div class="crumb">Inicio &nbsp;/&nbsp; <b>Casos</b></div>
+<h1>Casos 📨 <a class="btn" style="float:right;font-size:13.5px;margin-top:6px">+ Nuevo caso</a></h1><div class="sub">Tus solicitudes y tickets con el equipo de Wift. Busca por estado o por patente.</div><div class="page">
+<div class="toolbar"><div><span class="lbl">Buscar por patente</span><div class="search">🔍 <span>Ej: RTKP45</span></div></div><div><span class="lbl">Estado</span><div class="chips"><span class="chip on">Todos <i>14</i></span><span class="chip">Abiertos <i>1</i></span><span class="chip">En proceso <i>1</i></span><span class="chip">Esperando tu respuesta <i>1</i></span><span class="chip">Resueltos <i>11</i></span></div></div></div>
+<div class="grid" style="margin-top:0"><main><div class="card ticket sel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:12px"><span class="sub" style="margin:0;font-weight:600">#1042</span><span class="plate" style="font-size:13px;padding:0 8px;border-width:1.5px">SXLD21</span><b style="font-size:15.5px">Auto de reemplazo mientras llegan repuestos</b></div><span class="pill blue"><i></i>En proceso</span></div><div class="sum"><b>Resumen de lo sucedido</b>El auto entró al taller por una falla en el sensor ABS. El repuesto llega el jueves, así que coordinamos un auto de reemplazo (Kia Sportage, patente TRWX55) que Ana retira hoy a las 15:00.</div><div class="sub" style="font-size:12.5px;margin-top:10px">Última actualización: Hoy, 08:12</div></div><div class="card ticket "><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:12px"><span class="sub" style="margin:0;font-weight:600">#1040</span><span class="plate" style="font-size:13px;padding:0 8px;border-width:1.5px">RTKP45</span><b style="font-size:15.5px">Aprobación de cambio de discos de freno</b></div><span class="pill wait"><i></i>Esperando tu respuesta</span></div><div class="sum"><b>Resumen de lo sucedido</b>En la mantención de 50.000 km encontramos el disco delantero izquierdo gastado. Te enviamos el presupuesto; el cambio está incluido en tu plan, solo necesitamos tu confirmación para no detener la reparación.</div><div class="sub" style="font-size:12.5px;margin-top:10px">Última actualización: Ayer, 12:40</div></div><div class="card ticket "><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:12px"><span class="sub" style="margin:0;font-weight:600">#1038</span><span class="plate" style="font-size:13px;padding:0 8px;border-width:1.5px">HJWR12</span><b style="font-size:15.5px">Cambio de batería en ruta</b></div><span class="pill ok"><i></i>Resuelto</span></div><div class="sum"><b>Resumen de lo sucedido</b>El auto no partió en Rancagua. Asistencia en ruta llegó en 40 minutos, cambió la batería en el lugar y el conductor siguió su viaje. Sin costo adicional.</div><div class="sub" style="font-size:12.5px;margin-top:10px">Última actualización: Mar 8 dic</div></div><div class="card ticket "><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:12px"><span class="sub" style="margin:0;font-weight:600">#1035</span><span class="plate" style="font-size:13px;padding:0 8px;border-width:1.5px">LKPS90</span><b style="font-size:15.5px">Duplicado de TAG</b></div><span class="pill ok"><i></i>Resuelto</span></div><div class="sum"><b>Resumen de lo sucedido</b>El TAG dejó de funcionar en autopistas. Enviamos uno nuevo a la oficina y anulamos el anterior. Los cobros de esos días quedaron cubiertos.</div><div class="sub" style="font-size:12.5px;margin-top:10px">Última actualización: Jue 3 dic</div></div></main>
+<aside><div class="card pad"><h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:12px">Caso #1042</h4><div style="display:flex;align-items:center;gap:10px"><span class="plate" style="font-size:14px;padding:1px 8px">SXLD21</span><span class="pill blue"><i></i>En proceso</span></div>
+<ul class="tl" style="margin-top:18px"><li class="s"><small>Hoy, 08:12</small><b>Auto de reemplazo asignado</b><p>Kia Sportage TRWX55, retiro 15:00.</p></li><li><small>Ayer, 17:20</small><b>Repuesto pedido</b><p>Sensor ABS llega el jueves.</p></li><li class="s" style="padding-bottom:0"><small>Lun 14 dic</small><b>Caso creado por Ana Soto</b><p>Luz de ABS encendida.</p></li></ul>
+<div class="msg"><input placeholder="Responder..."><a class="btn">Enviar</a></div></div></aside></div></div></div>
+<footer><div class="wrap" style="display:flex;justify-content:space-between"><span>© 2026 Wift SpA</span><span>Centro de ayuda · Términos y condiciones</span></div></footer>
+</body></html>

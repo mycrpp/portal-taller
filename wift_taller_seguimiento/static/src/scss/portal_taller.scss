@@ -1,0 +1,149 @@
+// Estilo Wift: azul pizarra, tonos pastel y formas redondeadas.
+$wift-primary: #4F7181;
+$wift-secondary: #759EBD;
+$wift-soft: #9CC3DE;
+$wift-tint: #EAF3F9;
+$wift-ink: #292B2C;
+$wift-yellow: #FFE29A;
+
+.o_wift_portal {
+    color: $wift-ink;
+    padding-bottom: 1rem;
+
+    .o_wift_title { font-weight: 700; font-size: 1.9rem; letter-spacing: -.01em; margin-bottom: .25rem; }
+
+    .o_wift_tabs {
+        margin-top: 1rem;
+        .o_wift_tab {
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: .55rem 1rem; border-radius: 999px;
+            background: #F4F8FB; color: #3d4549; font-weight: 500; font-size: .9rem;
+            text-decoration: none;
+            &:hover { background: $wift-tint; }
+        }
+        .o_wift_tab_active {
+            background: $wift-primary; color: #fff;
+            box-shadow: 0 4px 12px rgba($wift-primary, .3);
+            &:hover { background: $wift-primary; }
+        }
+        .o_wift_tab_count {
+            background: $wift-yellow; color: #5b4a14; border-radius: 999px;
+            font-size: .72rem; font-weight: 700; padding: 0 .45rem;
+        }
+    }
+
+    .o_wift_card {
+        border: 0; border-radius: 22px; overflow: hidden;
+        box-shadow: 0 6px 24px rgba($wift-primary, .08);
+        .card-body { padding: 1.5rem 1.6rem; }
+    }
+    .o_wift_taller_card {
+        transition: box-shadow .15s ease-in-out, transform .15s ease-in-out;
+        &:hover { box-shadow: 0 10px 28px rgba($wift-primary, .16); transform: translateY(-2px); }
+    }
+
+    .o_wift_hero {
+        background: linear-gradient(135deg, $wift-tint, #F7FAFC);
+        border-radius: 18px; padding: .75rem 1.5rem .75rem .75rem;
+        svg { flex: none; max-width: 100%; }
+    }
+    .o_wift_plate {
+        display: inline-block; border: 2px solid #36474F; border-radius: 9px;
+        background: #FFFDF5; padding: .05rem .6rem;
+        font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 1.05rem;
+    }
+    .o_wift_plate_lg { font-size: 1.35rem; padding: .1rem .8rem; }
+
+    .o_wift_pill {
+        display: inline-flex; align-items: center; gap: .4rem;
+        border-radius: 999px; padding: .35rem .8rem; font-size: .8rem; font-weight: 600;
+        background: #E3EEF6; color: #3E6576;
+        > i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        &.o_wift_pill_wait { background: #FFF1D6; color: #9a6610; }
+        &.o_wift_pill_ok { background: #DFF3E7; color: #2f7a55; }
+        &.o_wift_pill_muted { background: #EEF0F2; color: #6b7378; }
+    }
+    .o_wift_note {
+        display: inline-flex; align-items: center; gap: .5rem;
+        background: #fff; border-radius: 999px; padding: .4rem .9rem .4rem .45rem;
+        font-size: .85rem; color: #3E6576; box-shadow: 0 2px 10px rgba($wift-primary, .08);
+        b { background: $wift-yellow; border-radius: 50%; width: 1.4rem; height: 1.4rem;
+            display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; }
+    }
+    .o_wift_bar {
+        height: 10px; border-radius: 99px; background: #E6ECF0;
+        .progress-bar { border-radius: 99px; background: linear-gradient(90deg, $wift-soft, $wift-primary); }
+    }
+    .o_wift_meta > div > span { font-weight: 600; font-size: .95rem; }
+
+    .o_wift_h { font-weight: 600; display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+    .o_wift_ic {
+        width: 2.1rem; height: 2.1rem; border-radius: 12px; background: $wift-tint;
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem;
+    }
+    .o_wift_btn_soft {
+        background: #EEF4F8; color: $wift-primary; border-radius: 999px; font-weight: 600; padding: .55rem 1.3rem;
+        &:hover { background: $wift-tint; color: $wift-primary; }
+    }
+    .btn-primary { border-radius: 999px; }
+}
+
+.o_wift_steps {
+    gap: .25rem;
+    .o_wift_step {
+        position: relative;
+        min-width: 5.5rem;
+        color: #6b7378;
+        &:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 1.05rem;
+            left: calc(50% + 1.3rem);
+            right: calc(-50% + 1.3rem);
+            height: 4px;
+            border-radius: 2px;
+            background: #E3E7EA;
+        }
+        @include media-breakpoint-down(md) {
+            flex: 0 0 33.333%;
+            margin-bottom: .75rem;
+            &::after { display: none; }
+        }
+    }
+    .o_wift_step_dot {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.25rem; height: 2.25rem; border-radius: 50%;
+        border: 2.5px solid #E3E7EA; background: #fff; font-weight: 600;
+    }
+    .o_wift_step_done {
+        .o_wift_step_dot { background: $wift-soft; border-color: $wift-soft; color: #fff; }
+        &::after { background: $wift-soft !important; }
+    }
+    .o_wift_step_current {
+        color: $wift-ink;
+        .o_wift_step_dot { background: $wift-primary; border-color: $wift-primary; color: #fff;
+                           box-shadow: 0 0 0 6px rgba($wift-primary, .15); }
+        div { font-weight: 600; }
+    }
+}
+
+.o_wift_map { height: 220px; display: block; }
+
+.o_wift_timeline {
+    border-left: 2px dashed #D3E0E8;
+    margin-left: .5rem;
+    .o_wift_timeline_item {
+        position: relative;
+        padding: 0 0 1.25rem 1.4rem;
+        &::before {
+            content: "";
+            position: absolute;
+            left: -.55rem; top: .2rem;
+            width: 1rem; height: 1rem; border-radius: 50%;
+            background: #fff; border: 3px solid $wift-secondary;
+        }
+        &.o_wift_timeline_state::before { background: $wift-soft; border-color: #fff; box-shadow: 0 0 0 2px $wift-soft; }
+    }
+    .o_wift_update_text { white-space: pre-line; color: #454b4f; }
+    .o_wift_attachment img { width: 96px; height: 72px; object-fit: cover; border-radius: 14px; }
+}
